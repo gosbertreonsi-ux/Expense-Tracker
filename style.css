@@ -1,0 +1,85 @@
+body{
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f4f4f4;
+}
+
+.app{
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    width: 400px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+input{
+    width: 100%;
+    padding: 12px;
+    margin:10px 0 ;
+    border-radius: 10px;
+    border: none;
+    background-color: #f1f1f1;
+    box-sizing: border-box;
+}
+
+input:focus{
+    outline: none;
+    transform: scale(1.02);
+    transition: .3s;
+}
+
+button{
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover{
+    transform: translateY(-2px);
+}
+
+button:active{
+    transform: scale(.97);
+}
+
+.expense-item{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+    padding: 15px;
+    background-color: #fafafa;
+    border-radius: 12px;
+    animation: slideIn .4s ease;
+}
+
+@keyframes slideIn{
+    from{
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#total{
+    text-align: center;
+    padding: 15px;
+    border-radius: 10px;
+    margin: 15px 0;
+    font-size: 1.4rem;
+    font-weight: bold;
+}
+
+#del-btn{
+    width: auto;
+    padding: 8px 12px;
+}
