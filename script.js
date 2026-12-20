@@ -4,11 +4,16 @@ const addBtn = document.querySelector("#addBtn");
 const expenseList = document.querySelector("#expenseList");
 const total = document.querySelector("#total");
 let expenses = [];
+expenseName.maxLength = 200;
 function addExpense() {
     const name = expenseName.value.trim();
-    const amount = Number(expenseAmount.value);
-    const cents = Math.round(amount * 100);
-    if (!name || !Number.isFinite(amount) || amount <= 0 || !Number.isSafeInteger(cents) || cents <= 0) return;
+    const raw = expenseAmount.value.trim();
+    if (!name || name.length > 200 || !/^\d{1,9}(?:\.\d{1,2})?$/.test(raw) || expenses.length >= 1000) {
+        alert("Enter a valid name and positive amount with up to two decimal places. Maximum 1000 expenses."); return;
+    }
+    const [whole, fraction = ""] = raw.split(".");
+    const cents = Number(whole) * 100 + Number(fraction.padEnd(2, "0"));
+    if (cents <= 0) { alert("Amount must be positive."); return; }
     expenses.push({ name, cents });
     expenseName.value = "";
     expenseAmount.value = "";
